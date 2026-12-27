@@ -21,14 +21,15 @@
 <li>최근에 연 문서의 목록과 작업 폴더의 위치</li>
 <li>글꼴, 언어, 화면 테마 같은 설정</li>
 <li>아직 파일에 저장하지 않은 글</li>
-<li>이용자가 고른 파일과 폴더를 다시 열기 위한 macOS 의 접근 허용 정보</li>
+<li>이용자가 고른 파일과 폴더를 다시 열기 위한 macOS 의 접근 허용 정보(Mac App Store 에서 받은 앱만)</li>
 </ul>
 <h2>3. 보관과 삭제</h2>
-<p>위의 자료는 이용자가 지울 때까지 이용자의 Mac 에 남습니다. 개발자는 이 자료를 받지 않으므로 볼 수도, 대신 지울 수도 없습니다. 수집하는 개인정보가 없어 동의를 철회하거나 개발자에게 삭제를 요청할 대상도 없습니다.</p>
+<p>위의 자료는 이용자가 지울 때까지 이용자의 Mac 에 남습니다. 다만 최근 문서 목록은 400개까지만 두고, 넘으면 오래된 것부터 빠집니다. 개발자는 이 자료를 받지 않으므로 볼 수도, 대신 지울 수도 없습니다. 수집하는 개인정보가 없어 동의를 철회하거나 개발자에게 삭제를 요청할 대상도 없습니다.</p>
 <ul>
 <li>저장하지 않은 변경이 없으면 최근 문서를 목록에서 지울 수 있습니다. 파일은 그대로 남고, 더 쓰이지 않는 접근 허용 정보는 앱이 정리합니다.</li>
 <li>파일로 저장한 적 없는 글은 목록에서 오른쪽 클릭해 버릴 수 있습니다.</li>
-<li>앱이 저장한 것을 모두 지우려면 앱을 종료하고, Finder 의 이동 ▸ 폴더로 이동… 에서 ~/Library/Containers 를 열어 앱의 폴더(Verso 또는 com.marvin.verso)를 휴지통으로 옮긴 뒤 휴지통을 비웁니다. 아직 파일에 저장하지 않은 글도 함께 지워집니다. 이용자가 저장한 문서와 그림은 지워지지 않습니다.</li>
+<li>Mac App Store 에서 받은 앱이 저장한 것을 모두 지우려면 앱을 종료하고, Finder 의 이동 ▸ 폴더로 이동… 에서 ~/Library/Containers 를 열어 앱의 폴더(Verso 또는 com.marvin.verso)를 휴지통으로 옮긴 뒤 휴지통을 비웁니다. 아직 파일에 저장하지 않은 글도 함께 지워집니다. 이용자가 저장한 문서와 그림은 지워지지 않습니다.</li>
+<li>Mac App Store 에서 받지 않은 앱은 저장하는 자리가 다릅니다. 문서 목록, 설정, 아직 파일에 저장하지 않은 글은 ~/Library/WebKit/com.marvin.verso 에, 고른 화면 언어와 직접 넣은 언어 팩은 ~/Library/Application Support/com.marvin.verso 에 있습니다. ~/Library/Caches/com.marvin.verso 와 ~/Library/Preferences/com.marvin.verso.plist 가 생기기도 합니다. 지우려면 앱을 종료하고 이것들을 휴지통으로 옮긴 뒤 휴지통을 비웁니다. 아직 파일에 저장하지 않은 글도 함께 지워집니다.</li>
 </ul>
 <h2>4. 네트워크</h2>
 <p>앱은 분석 도구와 광고를 쓰지 않으며, 스스로 인터넷에 연결하지 않습니다. 문서에 적힌 인터넷 그림도 불러오지 않습니다. 이용자가 링크를 열거나 도움말 메뉴에서 개인정보 처리방침 · 지원을 고르면 그 주소가 기본 브라우저나 메일 앱으로 전달되고, 그 뒤에는 해당 앱과 사이트의 방침이 적용됩니다.</p>
@@ -50,14 +51,15 @@
 <li>the list of recently opened documents and the location of the working folder</li>
 <li>settings such as fonts, language and theme</li>
 <li>text you have not yet saved to a file</li>
-<li>the macOS access permissions needed to reopen the files and folders you chose</li>
+<li>the macOS access permissions needed to reopen the files and folders you chose (only the app from the Mac App Store)</li>
 </ul>
 <h2>3. Retention and deletion</h2>
-<p>This data stays on your Mac until you delete it. The developer never receives it and therefore cannot see it or delete it for you. Because no personal information is collected, there is no consent to withdraw and nothing for the developer to delete on request.</p>
+<p>This data stays on your Mac until you delete it. However, the list of recently opened documents holds up to 400 entries, and beyond that the oldest are dropped. The developer never receives it and therefore cannot see it or delete it for you. Because no personal information is collected, there is no consent to withdraw and nothing for the developer to delete on request.</p>
 <ul>
 <li>You can remove a recent document from the list if it has no unsaved changes. The files stay where they are, and the app clears access permissions that are no longer needed.</li>
 <li>You can discard text that has never been saved to a file by right-clicking it in the list.</li>
-<li>To delete everything the app has stored, quit the app, choose Go &gt; Go to Folder… in the Finder, open ~/Library/Containers, move the app's folder (Verso or com.marvin.verso) to the Trash, and empty the Trash. Text you have not yet saved to a file is deleted as well. Documents and images you have saved are not deleted.</li>
+<li>To delete everything stored by the app from the Mac App Store, quit the app, choose Go &gt; Go to Folder… in the Finder, open ~/Library/Containers, move the app's folder (Verso or com.marvin.verso) to the Trash, and empty the Trash. Text you have not yet saved to a file is deleted as well. Documents and images you have saved are not deleted.</li>
+<li>The app stores its data elsewhere if you did not get it from the Mac App Store. The document list, settings and text you have not yet saved to a file are in ~/Library/WebKit/com.marvin.verso. The language you chose and any language packs you added are in ~/Library/Application Support/com.marvin.verso. ~/Library/Caches/com.marvin.verso and ~/Library/Preferences/com.marvin.verso.plist may exist as well. To delete them, quit the app, move them to the Trash, and empty the Trash. Text you have not yet saved to a file is deleted as well.</li>
 </ul>
 <h2>4. Network</h2>
 <p>The app uses no analytics or advertising and does not connect to the internet on its own. Pictures with an internet address in a document are not loaded. When you open a link, or choose Privacy Policy or Support in the Help menu, the address is passed to your default browser or mail app, and the policies of that app and site then apply.</p>
