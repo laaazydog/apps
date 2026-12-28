@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../../style.css">
 </head>
 <body>
-<nav aria-label="Language"><a href="#en" lang="en" hreflang="en">English</a> <a href="#ko" lang="ko" hreflang="ko">한국어</a></nav>
+<nav aria-label="Language"><a href="#ko" lang="ko" hreflang="ko" data-title="Verso — Live Markdown Editor · 지원">한국어</a> <a href="#en" lang="en" hreflang="en" data-title="Verso — Live Markdown Editor · Support">English</a> <a href="#ja" lang="ja" hreflang="ja" data-title="Verso — Live Markdown Editor · サポート">日本語</a> <a href="#zh" lang="zh" hreflang="zh" data-title="Verso — Live Markdown Editor · 支持">简体中文</a></nav>
 <main>
 <section id="ko" lang="ko">
 <h1>Verso — Live Markdown Editor 지원</h1>
@@ -43,7 +43,58 @@
 <p>Choose it in Settings &gt; Language.</p>
 <p class="other"><a href="../privacy/#en">Privacy Policy</a></p>
 </section>
+<section id="ja" lang="ja">
+<h1>Verso — Live Markdown Editor サポート</h1>
+<p>お問い合わせ: <a href="https://github.com/laaazydog/apps/issues">https://github.com/laaazydog/apps/issues</a></p>
+<p>このアドレスにIssueとして投稿してください。GitHubアカウントが必要です。アプリの名前とバージョン、macOSのバージョン、問題が起きるまでの手順も書いてください。投稿は誰でも見ることができるため、個人情報や書類の内容は書かないでください。</p>
+<h2>必要な環境</h2>
+<p>macOS 13.3以降 · Appleシリコンを搭載したMac</p>
+<p>次の二つの項目にあるアクセスの許可は、Mac App Storeから入手したアプリに該当します。</p>
+<h2>「アクセスの許可が必要です」と表示されます</h2>
+<p>macOSは、ユーザが選んだファイルとフォルダだけをアプリが開けるようにしています。画面の「アクセスを許可…」をクリックして、そのファイルを選んでください。フォルダ全体は「ファイル」▸「フォルダへのアクセスを許可…」で許可します。</p>
+<h2>画像が表示されない、またはペーストできません</h2>
+<p>画像は書類の隣のimgフォルダに保存されるため、書類があるフォルダへのアクセスの許可が必要です。「ファイル」▸「フォルダへのアクセスを許可…」でそのフォルダを選んでください。インターネットアドレスの画像は読み込みません。</p>
+<h2>保存していない文章はどこにありますか</h2>
+<p>アプリが書類ごとに分けて保管します。「最近の書類」からその書類を開き直すと、続けて編集できます。ファイルに書き込むには、Command-Sを押してください。</p>
+<h2>画面の言語を変更したいです</h2>
+<p>「設定」▸「言語」で選びます。</p>
+<p class="other"><a href="../privacy/#ja">プライバシーポリシー</a></p>
+</section>
+<section id="zh" lang="zh">
+<h1>Verso — Live Markdown Editor 支持</h1>
+<p>联系方式：<a href="https://github.com/laaazydog/apps/issues">https://github.com/laaazydog/apps/issues</a></p>
+<p>请在此地址以 Issue 的形式留言。需要 GitHub 账户。请一并写明 App 的名称和版本、macOS 版本以及出现问题的操作步骤。留言对所有人可见，因此请勿填写个人信息或文稿内容。</p>
+<h2>所需环境</h2>
+<p>macOS 13.3 或更高版本 · 搭载 Apple 芯片的 Mac</p>
+<p>以下两项中的允许访问步骤适用于从 Mac App Store 获取的 App。</p>
+<h2>显示“需要允许访问”</h2>
+<p>macOS 只让 App 打开您选择的文件和文件夹。请点按界面中的“允许访问…”，然后选择该文件。如要允许访问整个文件夹，请使用“文件”▸“允许访问文件夹…”。</p>
+<h2>图片不显示或无法粘贴</h2>
+<p>图片保存在文稿旁的 img 文件夹中，因此需要允许访问文稿所在的文件夹。请在“文件”▸“允许访问文件夹…”中选择该文件夹。互联网地址的图片不会加载。</p>
+<h2>未保存的文字在哪里</h2>
+<p>App 会按文稿分别保留。从“最近的文稿”中重新打开该文稿，即可继续编辑。如要写入文件，请按 Command-S。</p>
+<h2>我想更改界面语言</h2>
+<p>在“设置”▸“语言”中选择。</p>
+<p class="other"><a href="../privacy/#zh">隐私政策</a></p>
+</section>
 </main>
 <footer>© 2026 마크뷰24</footer>
+<script>
+// No language in the address: follow the browser's languages, English when none is offered here.
+(function () {
+  function show() {
+    var known = ["ko", "en", "ja", "zh"], code = location.hash.slice(1);
+    if (known.indexOf(code) < 0) {
+      code = (navigator.languages || []).map(function (l) { return l.toLowerCase().split("-")[0]; })
+        .filter(function (l) { return known.indexOf(l) >= 0; })[0] || "en";
+      location.replace("#" + code);
+    }
+    document.documentElement.lang = code;
+    document.title = document.querySelector('nav a[href="#' + code + '"]').getAttribute("data-title");
+  }
+  addEventListener("hashchange", show);
+  show();
+}());
+</script>
 </body>
 </html>

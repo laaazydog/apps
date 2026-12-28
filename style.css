@@ -4,13 +4,16 @@ nav a { margin-right: 12px; }
 h1 { font-size: 1.6rem; line-height: 1.3; margin: 24px 0 8px; }
 h2 { font-size: 1.1rem; margin: 28px 0 4px; }
 p { margin: 8px 0; }
+[lang="ja"], [lang="zh"] { word-break: normal; }
+/* Going to #ko and the like leaves the page at its top, where the language links are. */
+section { scroll-margin-top: 100vh; }
 ul { padding-left: 1.3em; }
 .meta, footer { opacity: .75; }
 .other { margin-top: 32px; }
 footer { margin-top: 32px; font-size: .9rem; }
-/* One language at a time: the one in the address (#ko, #en), English when there is none.
-   A browser that cannot tell shows both. */
+/* One language at a time: the one in the address (#ko, #en, #ja, #zh), English when there is none.
+   A browser that cannot tell shows all of them. */
 @supports selector(:has(a)) {
   main:has(section:target) section:not(:target) { display: none; }
-  main:not(:has(section:target)) #ko { display: none; }
+  main:not(:has(section:target)) section:not(#en) { display: none; }
 }

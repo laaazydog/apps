@@ -7,6 +7,37 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<main><p>Please open the support or privacy page from the Help menu of your app.</p></main>
+<nav aria-label="Language"><a href="#ko" lang="ko" hreflang="ko" data-title="앱 지원">한국어</a> <a href="#en" lang="en" hreflang="en" data-title="App support">English</a> <a href="#ja" lang="ja" hreflang="ja" data-title="アプリのサポート">日本語</a> <a href="#zh" lang="zh" hreflang="zh" data-title="App 支持">简体中文</a></nav>
+<main>
+<section id="ko" lang="ko">
+<p>앱의 도움말 메뉴에서 지원이나 개인정보 처리방침 페이지를 열어 주세요.</p>
+</section>
+<section id="en" lang="en">
+<p>Please open the support or privacy page from the Help menu of your app.</p>
+</section>
+<section id="ja" lang="ja">
+<p>アプリのヘルプメニューから、サポートまたはプライバシーポリシーのページを開いてください。</p>
+</section>
+<section id="zh" lang="zh">
+<p>请从 App 的“帮助”菜单中打开支持或隐私政策页面。</p>
+</section>
+</main>
+<script>
+// No language in the address: follow the browser's languages, English when none is offered here.
+(function () {
+  function show() {
+    var known = ["ko", "en", "ja", "zh"], code = location.hash.slice(1);
+    if (known.indexOf(code) < 0) {
+      code = (navigator.languages || []).map(function (l) { return l.toLowerCase().split("-")[0]; })
+        .filter(function (l) { return known.indexOf(l) >= 0; })[0] || "en";
+      location.replace("#" + code);
+    }
+    document.documentElement.lang = code;
+    document.title = document.querySelector('nav a[href="#' + code + '"]').getAttribute("data-title");
+  }
+  addEventListener("hashchange", show);
+  show();
+}());
+</script>
 </body>
 </html>
